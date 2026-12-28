@@ -1,3 +1,4 @@
+// Song-on-repeat entry (cap 200 chars): writes /output/entry.txt.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY =
@@ -9,4 +10,4 @@ if (ENTRY.length < 1 || ENTRY.length > 200 || ENTRY.includes("\n")) {
   throw new Error("entry out of bounds");
 }
 mkdirSync(OUTPUT_DIR, { recursive: true });
-writeFileSync(OUTPUT_PATH, ENTRY, "utf8");
+writeFileSync(OUTPUT_PATH, ENTRY, { encoding: "utf8" });
